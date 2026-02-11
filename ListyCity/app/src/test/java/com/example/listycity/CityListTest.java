@@ -46,4 +46,36 @@ public class CityListTest {
         assertEquals(0, city.compareTo(cityList.getCities().get(0)));
         assertEquals(0, mockCity().compareTo(cityList.getCities().get(1)));
     }
+
+    @Test
+    void testHasCity() {
+        CityList cityList = mockCityList();
+        City city = new City("Regina", "Saskatchewan");
+
+        assertEquals(false, cityList.hasCity(city));
+        cityList.add(city);
+        assertEquals(true, cityList.hasCity(city));
+    }
+
+    @Test
+    void testRemoveCity() throws Exception {
+        CityList cityList = mockCityList();
+        cityList.removeCity(mockCity());
+        assertEquals(0, cityList.getCities().size());
+    }
+
+    @Test
+    void testRemoveCityException() throws Exception {
+        CityList cityList = mockCityList();
+        City city = new City("Yellowknife", "Northwest Territories");
+        assertThrows(Exception.class, () -> {
+            cityList.removeCity(city);
+        });
+    }
+
+    @Test
+    void testCountCities() {
+        CityList cityList = mockCityList();
+        assertEquals(1, cityList.countCities());
+    }
 }

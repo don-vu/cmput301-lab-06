@@ -32,4 +32,37 @@ public class CityList {
         Collections.sort(list);
         return list;
     }
+
+    /**
+     * This returns whether a city is in a list
+     * @param city
+     * This is the city to check
+     * @return
+     * boolean value
+     */
+    public boolean hasCity(City city) {
+        return cities.contains(city);
+    }
+
+    /**
+     * Check if a city is present in the list.
+     * If it does then remove it from the list, if not then **throw an exception**
+     * @param city
+     * @throws Exception
+     */
+    public void removeCity(City city) throws Exception {
+        if (hasCity(city)) {
+            cities.remove(city);
+        } else {
+            throw new Exception();
+        }
+    }
+
+    /**
+     * This returns how many cities are in the list
+     * @return
+     */
+    public int countCities() {
+        return cities.size();
+    }
 }
